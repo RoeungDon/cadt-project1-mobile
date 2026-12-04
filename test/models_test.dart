@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:cadt_project2/app/models/contract_model.dart';
-import 'package:cadt_project2/app/models/invoice_model.dart';
-import 'package:cadt_project2/app/models/repair_model.dart';
-import 'package:cadt_project2/app/services/auth_service.dart';
+import 'package:cadt_project1_mobile/app/models/contract_model.dart';
+import 'package:cadt_project1_mobile/app/models/invoice_model.dart';
+import 'package:cadt_project1_mobile/app/models/repair_model.dart';
+import 'package:cadt_project1_mobile/app/services/auth_service.dart';
 
 void main() {
   group('cardCode', () {

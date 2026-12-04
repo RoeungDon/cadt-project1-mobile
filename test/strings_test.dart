@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:cadt_project2/app/utils/strings.dart';
+import 'package:cadt_project1_mobile/app/utils/strings.dart';
 
 void main() {
   test('Khmer and English have the same keys', () {

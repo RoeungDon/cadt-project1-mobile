@@ -4,7 +4,7 @@ Flutter phone app for **tenants** of RTR Room, built for the CADT class demo (pr
 It talks only to the **cadt-project1** demo server, which holds made-up data. No real tenant data is used here.
 
 - Server: [cadt-project1](https://github.com/RoeungDon/cadt-project1) (Laravel 13 + Vue 3 + Docker)
-- Copied from the private app `rtr_mobile`, with its own name and IDs (`kh.cadt.cadt_project2`), so both can sit on one emulator.
+- Copied from the private app `rtr_mobile`, with its own name and IDs (`kh.cadt.cadt_project1_mobile`), so both can sit on one emulator.
 
 ## Screens
 

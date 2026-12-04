@@ -1,5 +1,5 @@
-name: cadt_project2
-description: "RTR Room tenant app — CADT demo (project 2), uses the cadt-project1 demo server."
+name: cadt_project1_mobile
+description: "RTR Room tenant app — cadt-project1-mobile demo, uses the cadt-project1 demo server."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
