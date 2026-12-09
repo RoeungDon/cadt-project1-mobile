@@ -1,0 +1,368 @@
+{
+  "info": {
+    "name": "RTR Mobile API (cadt-project1)",
+    "description": "Tenant API used by cadt-project1-mobile. Demo data only.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Login with card (Create token)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/mobile/tenant-login",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "mobile",
+            "tenant-login"
+          ]
+        },
+        "description": "card_code = the text after # in the link printed by `php artisan rtr:demo`. Saves the token for the other requests.",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"token\": \"{{card_code}}\",\n  \"phone\": \"{{phone}}\",\n  \"device_name\": \"Postman\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "const t = pm.response.json().data.token;",
+              "pm.collectionVariables.set('token', t);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Me (Read)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/me",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "me"
+          ]
+        },
+        "description": "",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "3. Invoices (Read)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/portal/invoices",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "portal",
+            "invoices"
+          ]
+        },
+        "description": "",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. Repairs list (Read)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/portal/repairs",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "portal",
+            "repairs"
+          ]
+        },
+        "description": "",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "5. New repair (Create)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/portal/repairs",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "portal",
+            "repairs"
+          ]
+        },
+        "description": "",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "title",
+              "value": "Water tap leaking",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "Bathroom tap drips all night",
+              "type": "text"
+            },
+            {
+              "key": "priority",
+              "value": "urgent",
+              "type": "text"
+            },
+            {
+              "key": "photo",
+              "type": "file",
+              "src": [],
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('201 or 200', () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));",
+              "const id = pm.response.json().data && pm.response.json().data.id;",
+              "if (id) pm.collectionVariables.set('repair_id', id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Decline repair cost (Update)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/portal/repairs/{{repair_id}}/decline",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "portal",
+            "repairs",
+            "{{repair_id}}",
+            "decline"
+          ]
+        },
+        "description": "Works only after the owner adds a cost on the web.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reason\": \"Too expensive\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "7. Cancel repair (Delete)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/portal/repairs/{{repair_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "portal",
+            "repairs",
+            "{{repair_id}}"
+          ]
+        },
+        "description": "Sets status to cancelled; history is kept.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "8. Logout",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/mobile/logout",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "mobile",
+            "logout"
+          ]
+        },
+        "description": "",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api"
+    },
+    {
+      "key": "card_code",
+      "value": ""
+    },
+    {
+      "key": "phone",
+      "value": "010000102"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "repair_id",
+      "value": ""
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import '../providers/auth_provider.dart';
 import '../providers/lang_provider.dart';
 import '../screens/login_screen.dart';
 import '../screens/shell_screen.dart';
+import '../screens/welcome_screen.dart';
 import '../utils/server_text.dart';
 import '../widgets/my_error.dart';
 import '../widgets/my_loading.dart';
@@ -38,7 +39,12 @@ class RtrApp extends ConsumerWidget {
       theme: _theme(Brightness.light),
       darkTheme: _theme(Brightness.dark),
       home: auth.when(
-        data: (user) => user == null ? const LoginScreen() : const ShellScreen(),
+        // Logged out: the welcome screen, or straight to login when the server ended the session
+        data: (user) => user != null
+            ? const ShellScreen()
+            : ref.read(authProvider.notifier).sessionEnded
+                ? const LoginScreen()
+                : const WelcomeScreen(),
         loading: () => const Scaffold(body: MyLoading()),
         error: (e, _) => Scaffold(
           body: MyError(message: serverText(t, e), retryLabel: t('app.retry'), onRetry: () => ref.invalidate(authProvider)),
