@@ -150,7 +150,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             _StepLabel(number: '1', text: t('login.step1'), done: _code != null),
                             const SizedBox(height: 10),
                             _code == null
-                                ? _ScanCard(title: t('login.scan'), hint: t('login.scanHint'), onTap: _saving ? null : _scan)
+                                ? _ScanCard(label: t('login.scanHint'), onTap: _saving ? null : _scan)
                                 : ListTile(
                                     tileColor: scheme.secondaryContainer,
                                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
@@ -270,68 +270,36 @@ class _StepLabel extends StatelessWidget {
   }
 }
 
-/// Big tappable card with a camera picture: opens the QR scanner
+/// Simple tap area with a camera: opens the QR scanner
 class _ScanCard extends StatelessWidget {
-  final String title;
-  final String hint;
+  final String label;
   final VoidCallback? onTap;
-  const _ScanCard({required this.title, required this.hint, this.onTap});
+  const _ScanCard({required this.label, this.onTap});
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
     return Material(
-      color: Colors.transparent,
-      borderRadius: BorderRadius.circular(20),
-      child: Ink(
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [kBrandBlue, Color(0xFF3D8BFF)]),
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: [BoxShadow(color: kBrandBlue.withValues(alpha: 0.35), blurRadius: 18, offset: const Offset(0, 8))],
-        ),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(20),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(18, 18, 14, 18),
-            child: Row(children: [
-              // Camera in a white circle, with a small QR badge
-              SizedBox(
-                width: 76,
-                height: 76,
-                child: Stack(clipBehavior: Clip.none, children: [
-                  Container(
-                    width: 76,
-                    height: 76,
-                    decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-                    child: const Icon(Icons.photo_camera_rounded, size: 40, color: kBrandBlue),
-                  ),
-                  Positioned(
-                    right: -4,
-                    bottom: -4,
-                    child: Container(
-                      padding: const EdgeInsets.all(5),
-                      decoration: BoxDecoration(
-                        color: kBrandNavy,
-                        shape: BoxShape.circle,
-                        border: Border.all(color: Colors.white, width: 2),
-                      ),
-                      child: const Icon(Icons.qr_code_2, size: 18, color: Colors.white),
-                    ),
-                  ),
-                ]),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(title, style: text.titleLarge?.copyWith(color: Colors.white, fontWeight: FontWeight.w800)),
-                  const SizedBox(height: 4),
-                  Text(hint, style: text.bodyLarge?.copyWith(color: Colors.white.withValues(alpha: 0.85))),
-                ]),
-              ),
-              const Icon(Icons.chevron_right_rounded, size: 32, color: Colors.white),
-            ]),
-          ),
+      color: scheme.primaryContainer.withValues(alpha: 0.45),
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+        side: BorderSide(color: scheme.primary.withValues(alpha: 0.35), width: 1.5),
+      ),
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 22, horizontal: 16),
+          child: Column(children: [
+            CircleAvatar(
+              radius: 32,
+              backgroundColor: scheme.primary,
+              child: Icon(Icons.photo_camera_rounded, size: 32, color: scheme.onPrimary),
+            ),
+            const SizedBox(height: 12),
+            Text(label, textAlign: TextAlign.center, style: text.titleMedium?.copyWith(color: scheme.primary, fontWeight: FontWeight.w700)),
+          ]),
         ),
       ),
     );
