@@ -32,5 +32,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: student-management-debug-apk
+          name: rtr-demo-debug-apk
           path: build/app/outputs/flutter-apk/app-debug.apk

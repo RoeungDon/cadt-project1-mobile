@@ -26,13 +26,14 @@ class InvoicesScreen extends ConsumerWidget {
       },
       builder: (invoices) {
         final shown = invoices.where((i) => i.status != 'void').toList();
-        if (shown.isEmpty)
+        if (shown.isEmpty) {
           return [
             EmptyNote(
               t('portal.noInvoices'),
               icon: Icons.receipt_long_outlined,
             ),
           ];
+        }
         // The first open invoice starts opened
         final firstOpen = shown.indexWhere((i) => i.isOpen);
         return [

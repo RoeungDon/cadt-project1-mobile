@@ -197,8 +197,9 @@ class _PaySheetState extends ConsumerState<PaySheet> {
                                 lastDate: now,
                                 initialDate: _paidOn,
                               );
-                              if (picked != null)
+                              if (picked != null) {
                                 setState(() => _paidOn = picked);
+                              }
                             },
                       icon: const Icon(Icons.calendar_today),
                       label: Text(

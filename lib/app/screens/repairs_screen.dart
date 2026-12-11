@@ -228,10 +228,11 @@ class _RepairCard extends ConsumerWidget {
         ],
       ),
     );
-    if (ok == true)
+    if (ok == true) {
       await _safe(
         () => PortalService.declineRepair(repair.id, reason.text.trim()),
       );
+    }
     reason.dispose();
   }
 
@@ -377,13 +378,14 @@ class _RepairCard extends ConsumerWidget {
                                               yes: t('portal.agree'),
                                               no: t('common.cancel'),
                                             );
-                                            if (ok)
+                                            if (ok) {
                                               await _safe(
                                                 () =>
                                                     PortalService.approveRepair(
                                                       r.id,
                                                     ),
                                               );
+                                            }
                                           },
                                     icon: const Icon(Icons.check),
                                     label: Text(t('portal.agree')),
@@ -437,10 +439,11 @@ class _RepairCard extends ConsumerWidget {
                               yes: t('portal.yesCancel'),
                               no: t('common.close'),
                             );
-                            if (ok)
+                            if (ok) {
                               await _safe(
                                 () => PortalService.cancelRepair(r.id),
                               );
+                            }
                           },
                     icon: const Icon(Icons.close),
                     label: Text(t('portal.cancelRequest')),

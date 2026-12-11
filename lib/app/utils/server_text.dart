@@ -32,7 +32,8 @@ String serverText(Translator t, Object error) {
   if (t.lang != 'km') return message;
   final tries = RegExp(r'^The phone number is wrong\. (\d+) tries left\.$')
       .firstMatch(message);
-  if (tries != null)
+  if (tries != null) {
     return 'លេខទូរស័ព្ទមិនត្រូវទេ។ នៅសល់ ${tries.group(1)} ដង។';
+  }
   return _km[message] ?? message;
 }

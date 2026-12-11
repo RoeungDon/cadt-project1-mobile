@@ -82,8 +82,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           .read(authProvider.notifier)
           .loginWithCard(code, _phone.text.trim());
       // Opened from the welcome screen: close this page, the app now shows the tenant tabs
-      if (mounted && Navigator.of(context).canPop())
+      if (mounted && Navigator.of(context).canPop()) {
         Navigator.of(context).pop();
+      }
     } catch (e) {
       if (!mounted) return;
       setState(() => _error = serverText(t, e));

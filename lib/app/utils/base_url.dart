@@ -9,8 +9,9 @@ class BaseUrl {
 
   static String get api {
     if (_override.isNotEmpty) return _override;
-    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android)
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
       return 'http://10.0.2.2:8000/api';
+    }
     return 'http://localhost:8000/api';
   }
 
