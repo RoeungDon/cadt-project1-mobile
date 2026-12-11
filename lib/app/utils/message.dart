@@ -4,14 +4,22 @@ void showSnackBar(BuildContext context, String text, {bool error = false}) {
   final scheme = Theme.of(context).colorScheme;
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(
-      content: Text(text),
-      behavior: SnackBarBehavior.floating,
-      backgroundColor: error ? scheme.error : null,
-    ));
+    ..showSnackBar(
+      SnackBar(
+        content: Text(text),
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: error ? scheme.error : null,
+      ),
+    );
 }
 
-Future<bool> confirmDialog(BuildContext context, {required String title, String? text, required String yes, required String no}) async {
+Future<bool> confirmDialog(
+  BuildContext context, {
+  required String title,
+  String? text,
+  required String yes,
+  required String no,
+}) async {
   final ok = await showDialog<bool>(
     context: context,
     builder: (c) => AlertDialog(

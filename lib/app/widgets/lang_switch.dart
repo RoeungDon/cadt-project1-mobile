@@ -12,7 +12,10 @@ class LangSwitch extends ConsumerWidget {
     final lang = ref.watch(langProvider);
     return SegmentedButton<String>(
       showSelectedIcon: false,
-      style: const ButtonStyle(visualDensity: VisualDensity.compact, tapTargetSize: MaterialTapTargetSize.shrinkWrap),
+      style: const ButtonStyle(
+        visualDensity: VisualDensity.compact,
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      ),
       segments: const [
         ButtonSegment(value: 'km', label: Text('ខ្មែរ')),
         ButtonSegment(value: 'en', label: Text('EN')),

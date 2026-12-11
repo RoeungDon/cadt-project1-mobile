@@ -109,10 +109,12 @@ const Map<String, Map<String, String>> kStrings = {
     'portal.tab.meters': 'ទឹកភ្លើង',
     'portal.tab.repairs': 'ជួសជុល',
     'portal.term1': 'ទូទាត់ថ្លៃផ្ទះ ទឹក ភ្លើង និងថ្លៃផ្សេងៗគ្រប់ចំនួន។ ចំនួនដែលនៅជំពាក់នឹងកាត់ពីប្រាក់កក់។',
-    'portal.term2': 'ប្រគល់បន្ទប់ និងសម្ភារៈក្នុងស្ថានភាពល្អ។ ការខូចខាតនឹងកាត់ពីប្រាក់កក់។',
+    'portal.term2':
+        'ប្រគល់បន្ទប់ និងសម្ភារៈក្នុងស្ថានភាពល្អ។ ការខូចខាតនឹងកាត់ពីប្រាក់កក់។',
     'portal.term3': 'ចាកចេញតាមថ្ងៃកំណត់។ បើស្នាក់លើស គិតថ្លៃតាមថ្ងៃ (ថ្លៃផ្ទះ ÷ ចំនួនថ្ងៃក្នុងខែ) អតិបរមា ១៥ ថ្ងៃ ហើយកាត់ពីប្រាក់កក់។',
     'portal.term4': 'ជូនដំណឹងមុន ៣០ ថ្ងៃ ដើម្បីទទួលថ្លៃផ្ទះនៃថ្ងៃដែលមិនបានស្នាក់វិញ។ បើមិនជូនដំណឹង ថ្លៃផ្ទះនោះមិនសងវិញទេ។',
-    'portal.term5': 'ប្រាក់កក់ដែលនៅសល់ក្រោយការកាត់ខាងលើ នឹងប្រគល់ជូនពេលទូទាត់ចាកចេញ។',
+    'portal.term5':
+        'ប្រាក់កក់ដែលនៅសល់ក្រោយការកាត់ខាងលើ នឹងប្រគល់ជូនពេលទូទាត់ចាកចេញ។',
     'portal.terms': 'លក្ខខណ្ឌទទួលប្រាក់កក់វិញ',
     'portal.toPay': 'ចំនួនត្រូវបង់',
     'portal.total': 'សរុប',
@@ -184,7 +186,8 @@ const Map<String, Map<String, String>> kStrings = {
     'app.days': 'ថ្ងៃ',
     'app.account': 'គណនី',
     'app.noQr': 'ម្ចាស់ផ្ទះមិនទាន់ដាក់ KHQR',
-    'app.helpText': 'សំណួរអំពីវិក្កយបត្រ ការបង់ប្រាក់ ឬជួសជុល សូមទាក់ទងម្ចាស់ផ្ទះ។',
+    'app.helpText':
+        'សំណួរអំពីវិក្កយបត្រ ការបង់ប្រាក់ ឬជួសជុល សូមទាក់ទងម្ចាស់ផ្ទះ។',
     'contract.title': 'ព័ត៌មានកិច្ចសន្យា',
     'contract.number': 'លេខកិច្ចសន្យា',
     'contract.from': 'ចាប់ពី',
@@ -241,7 +244,8 @@ const Map<String, Map<String, String>> kStrings = {
     'portal.cancelError': 'Could not cancel',
     'portal.cancelNotice': 'Cancel the notice',
     'portal.cancelNoticeQ': 'Cancel the notice?',
-    'portal.cancelNoticeText': 'The owner will see that you are not moving out.',
+    'portal.cancelNoticeText':
+        'The owner will see that you are not moving out.',
     'portal.cancelRequest': 'Cancel request',
     'portal.cancelRequestQ': 'Cancel this request?',
     'portal.cancelled': 'Cancelled',
@@ -358,7 +362,8 @@ const Map<String, Map<String, String>> kStrings = {
     'status.partial': 'Part paid',
     'status.unpaid': 'Unpaid',
     'app.name': 'RTR Room',
-    'login.subtitle': 'Scan the QR on your login card and type your phone number',
+    'login.subtitle':
+        'Scan the QR on your login card and type your phone number',
     'login.scan': 'Scan login card QR',
     'login.scanned': 'Card scanned',
     'login.rescan': 'Scan again',
@@ -401,7 +406,8 @@ const Map<String, Map<String, String>> kStrings = {
     'app.days': 'days',
     'app.account': 'Account',
     'app.noQr': 'The owner has not added a KHQR yet',
-    'app.helpText': 'For questions about invoices, payments or repairs, contact the owner.',
+    'app.helpText':
+        'For questions about invoices, payments or repairs, contact the owner.',
     'contract.title': 'Contract details',
     'contract.number': 'Contract no.',
     'contract.from': 'Starts',

@@ -25,7 +25,9 @@ class PaySheet extends ConsumerStatefulWidget {
 
 class _PaySheetState extends ConsumerState<PaySheet> {
   final _formKey = GlobalKey<FormState>();
-  late final _amount = TextEditingController(text: '${widget.invoice.balanceRiel}');
+  late final _amount = TextEditingController(
+    text: '${widget.invoice.balanceRiel}',
+  );
   final _trx = TextEditingController();
   String _currency = 'KHR';
   DateTime _paidOn = DateTime.now();
@@ -80,92 +82,165 @@ class _PaySheetState extends ConsumerState<PaySheet> {
 
     return PopScope(
       canPop: !_saving,
-      child: Stack(children: [
-        Padding(
-          padding: EdgeInsets.fromLTRB(20, 0, 20, MediaQuery.of(context).viewInsets.bottom + 20),
-          child: SingleChildScrollView(
-            child: Form(
-              key: _formKey,
-              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Text(t('portal.payAba'), style: theme.textTheme.titleLarge, textAlign: TextAlign.center),
-                Text('${i.invoiceNumber} · ${t('portal.balance')} ${Fmt.riel(i.balanceRiel)}', textAlign: TextAlign.center),
-                const SizedBox(height: 12),
-                if (qr != null)
-                  Center(
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(12),
-                      child: Image.network(qr, height: 240, errorBuilder: (_, _, _) => const Icon(Icons.broken_image, size: 64)),
+      child: Stack(
+        children: [
+          Padding(
+            padding: EdgeInsets.fromLTRB(
+              20,
+              0,
+              20,
+              MediaQuery.of(context).viewInsets.bottom + 20,
+            ),
+            child: SingleChildScrollView(
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      t('portal.payAba'),
+                      style: theme.textTheme.titleLarge,
+                      textAlign: TextAlign.center,
                     ),
-                  )
-                else
-                  Text(t('app.noQr'), textAlign: TextAlign.center),
-                if (payment?.account != null) Text('${t('app.account')}: ${payment!.account}', textAlign: TextAlign.center),
-                const SizedBox(height: 8),
-                Text.rich(
-                  TextSpan(children: [
-                    TextSpan(text: '${t('portal.remarkBefore')} '),
-                    TextSpan(text: i.invoiceNumber, style: const TextStyle(fontWeight: FontWeight.w700)),
-                    TextSpan(text: ' ${t('portal.remarkAfter')}'),
-                  ]),
-                  textAlign: TextAlign.center,
-                ),
-                const Divider(height: 28),
-                Text(t('portal.paidSend'), style: theme.textTheme.titleMedium),
-                const SizedBox(height: 10),
-                SegmentedButton<String>(
-                  segments: [
-                    ButtonSegment(value: 'KHR', label: Text(t('portal.riel'))),
-                    ButtonSegment(value: 'USD', label: Text(t('portal.dollar'))),
+                    Text(
+                      '${i.invoiceNumber} · ${t('portal.balance')} ${Fmt.riel(i.balanceRiel)}',
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 12),
+                    if (qr != null)
+                      Center(
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(12),
+                          child: Image.network(
+                            qr,
+                            height: 240,
+                            errorBuilder: (_, _, _) =>
+                                const Icon(Icons.broken_image, size: 64),
+                          ),
+                        ),
+                      )
+                    else
+                      Text(t('app.noQr'), textAlign: TextAlign.center),
+                    if (payment?.account != null)
+                      Text(
+                        '${t('app.account')}: ${payment!.account}',
+                        textAlign: TextAlign.center,
+                      ),
+                    const SizedBox(height: 8),
+                    Text.rich(
+                      TextSpan(
+                        children: [
+                          TextSpan(text: '${t('portal.remarkBefore')} '),
+                          TextSpan(
+                            text: i.invoiceNumber,
+                            style: const TextStyle(fontWeight: FontWeight.w700),
+                          ),
+                          TextSpan(text: ' ${t('portal.remarkAfter')}'),
+                        ],
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                    const Divider(height: 28),
+                    Text(
+                      t('portal.paidSend'),
+                      style: theme.textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: 10),
+                    SegmentedButton<String>(
+                      segments: [
+                        ButtonSegment(
+                          value: 'KHR',
+                          label: Text(t('portal.riel')),
+                        ),
+                        ButtonSegment(
+                          value: 'USD',
+                          label: Text(t('portal.dollar')),
+                        ),
+                      ],
+                      selected: {_currency},
+                      onSelectionChanged: _saving
+                          ? null
+                          : (s) => setState(() => _currency = s.first),
+                    ),
+                    const SizedBox(height: 10),
+                    TextFormField(
+                      controller: _amount,
+                      enabled: !_saving,
+                      keyboardType: const TextInputType.numberWithOptions(
+                        decimal: true,
+                      ),
+                      inputFormatters: [
+                        FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
+                      ],
+                      decoration: InputDecoration(
+                        labelText: t('portal.amountPaid'),
+                        prefixText: _currency == 'KHR' ? '៛ ' : '\$ ',
+                      ),
+                      validator: (v) =>
+                          (double.tryParse((v ?? '').replaceAll(',', '')) ??
+                                  0) >
+                              0
+                          ? null
+                          : t('app.amountRequired'),
+                    ),
+                    const SizedBox(height: 10),
+                    OutlinedButton.icon(
+                      onPressed: _saving
+                          ? null
+                          : () async {
+                              final now = DateTime.now();
+                              final picked = await showDatePicker(
+                                context: context,
+                                firstDate: now.subtract(
+                                  const Duration(days: 59),
+                                ),
+                                lastDate: now,
+                                initialDate: _paidOn,
+                              );
+                              if (picked != null)
+                                setState(() => _paidOn = picked);
+                            },
+                      icon: const Icon(Icons.calendar_today),
+                      label: Text(
+                        '${t('portal.paidOn')}: ${Fmt.date(Fmt.isoDate(_paidOn), lang)}',
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    TextFormField(
+                      controller: _trx,
+                      enabled: !_saving,
+                      maxLength: 60,
+                      decoration: InputDecoration(
+                        labelText: t('portal.trxOptional'),
+                      ),
+                    ),
+                    Text(t('portal.receiptImage')),
+                    const SizedBox(height: 6),
+                    ImageField(
+                      file: _image,
+                      enabled: !_saving,
+                      onChanged: (f) => setState(() => _image = f),
+                      chooseLabel: t('app.chooseImage'),
+                      cameraLabel: t('app.takePhoto'),
+                      emptyLabel: t('app.noFile'),
+                    ),
+                    const SizedBox(height: 16),
+                    FilledButton.icon(
+                      onPressed: _saving ? null : _send,
+                      icon: const Icon(Icons.send),
+                      label: Text(t('portal.sendReceipt')),
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size.fromHeight(46),
+                      ),
+                    ),
                   ],
-                  selected: {_currency},
-                  onSelectionChanged: _saving ? null : (s) => setState(() => _currency = s.first),
                 ),
-                const SizedBox(height: 10),
-                TextFormField(
-                  controller: _amount,
-                  enabled: !_saving,
-                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                  inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
-                  decoration: InputDecoration(labelText: t('portal.amountPaid'), prefixText: _currency == 'KHR' ? '៛ ' : '\$ '),
-                  validator: (v) => (double.tryParse((v ?? '').replaceAll(',', '')) ?? 0) > 0 ? null : t('app.amountRequired'),
-                ),
-                const SizedBox(height: 10),
-                OutlinedButton.icon(
-                  onPressed: _saving
-                      ? null
-                      : () async {
-                          final now = DateTime.now();
-                          final picked = await showDatePicker(context: context, firstDate: now.subtract(const Duration(days: 59)), lastDate: now, initialDate: _paidOn);
-                          if (picked != null) setState(() => _paidOn = picked);
-                        },
-                  icon: const Icon(Icons.calendar_today),
-                  label: Text('${t('portal.paidOn')}: ${Fmt.date(Fmt.isoDate(_paidOn), lang)}'),
-                ),
-                const SizedBox(height: 10),
-                TextFormField(controller: _trx, enabled: !_saving, maxLength: 60, decoration: InputDecoration(labelText: t('portal.trxOptional'))),
-                Text(t('portal.receiptImage')),
-                const SizedBox(height: 6),
-                ImageField(
-                  file: _image,
-                  enabled: !_saving,
-                  onChanged: (f) => setState(() => _image = f),
-                  chooseLabel: t('app.chooseImage'),
-                  cameraLabel: t('app.takePhoto'),
-                  emptyLabel: t('app.noFile'),
-                ),
-                const SizedBox(height: 16),
-                FilledButton.icon(
-                  onPressed: _saving ? null : _send,
-                  icon: const Icon(Icons.send),
-                  label: Text(t('portal.sendReceipt')),
-                  style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(46)),
-                ),
-              ]),
+              ),
             ),
           ),
-        ),
-        if (_saving) const MyLoadingCover(),
-      ]),
+          if (_saving) const MyLoadingCover(),
+        ],
+      ),
     );
   }
 }

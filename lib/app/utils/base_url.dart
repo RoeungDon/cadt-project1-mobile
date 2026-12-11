@@ -1,4 +1,5 @@
-import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform, TargetPlatform;
+import 'package:flutter/foundation.dart'
+    show kIsWeb, defaultTargetPlatform, TargetPlatform;
 
 /// Where the RTR Room API is.
 /// Debug: Android emulator reaches the Mac at 10.0.2.2, iOS simulator at localhost.
@@ -8,7 +9,8 @@ class BaseUrl {
 
   static String get api {
     if (_override.isNotEmpty) return _override;
-    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) return 'http://10.0.2.2:8000/api';
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android)
+      return 'http://10.0.2.2:8000/api';
     return 'http://localhost:8000/api';
   }
 
@@ -24,6 +26,8 @@ class BaseUrl {
     final link = Uri.tryParse(url);
     if (link == null || !link.hasScheme) return '$origin/$url';
     final base = Uri.parse(origin);
-    return link.replace(scheme: base.scheme, host: base.host, port: base.port).toString();
+    return link
+        .replace(scheme: base.scheme, host: base.host, port: base.port)
+        .toString();
   }
 }

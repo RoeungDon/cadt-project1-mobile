@@ -24,13 +24,24 @@ class AuthService {
   }
 
   /// POST /api/mobile/tenant-login -> token (90 days) + user
-  static Future<(String, UserModel)> tenantLogin(String code, String phone) async {
-    final body = await Api.post('mobile/tenant-login', {'token': code, 'phone': phone, 'device_name': deviceName});
+  static Future<(String, UserModel)> tenantLogin(
+    String code,
+    String phone,
+  ) async {
+    final body = await Api.post('mobile/tenant-login', {
+      'token': code,
+      'phone': phone,
+      'device_name': deviceName,
+    });
     final data = asMap(asMap(body)['data']);
-    return (asStr(data['token']) ?? '', UserModel.fromJson(asMap(data['user'])));
+    return (
+      asStr(data['token']) ?? '',
+      UserModel.fromJson(asMap(data['user'])),
+    );
   }
 
-  static Future<UserModel> me() async => UserModel.fromJson(asMap(asMap(await Api.get('me'))['data']));
+  static Future<UserModel> me() async =>
+      UserModel.fromJson(asMap(asMap(await Api.get('me'))['data']));
 
   static Future<void> logout() async {
     try {

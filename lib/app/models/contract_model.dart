@@ -6,7 +6,8 @@ class ContractPerson {
   const ContractPerson({this.name, this.phone});
 
   // The ID card number is left out on purpose: it stays on the paper contract
-  factory ContractPerson.fromJson(Map<String, dynamic> j) => ContractPerson(name: asStr(j['name']), phone: asStr(j['phone']));
+  factory ContractPerson.fromJson(Map<String, dynamic> j) =>
+      ContractPerson(name: asStr(j['name']), phone: asStr(j['phone']));
 }
 
 class HandoverItem {
@@ -14,14 +15,19 @@ class HandoverItem {
   final int quantity;
   final String? condition;
   final String? note;
-  const HandoverItem({required this.name, required this.quantity, this.condition, this.note});
+  const HandoverItem({
+    required this.name,
+    required this.quantity,
+    this.condition,
+    this.note,
+  });
 
   factory HandoverItem.fromJson(Map<String, dynamic> j) => HandoverItem(
-        name: asStr(j['name']) ?? '',
-        quantity: j['quantity'] == null ? 1 : asInt(j['quantity']),
-        condition: asStr(j['condition']),
-        note: asStr(j['note']),
-      );
+    name: asStr(j['name']) ?? '',
+    quantity: j['quantity'] == null ? 1 : asInt(j['quantity']),
+    condition: asStr(j['condition']),
+    note: asStr(j['note']),
+  );
 }
 
 /// GET /api/portal/contract: the same contract the web prints, as a short summary
@@ -103,7 +109,13 @@ class ContractModel {
       emergencyName: asStr(tenant['emergency_name']),
       emergencyPhone: asStr(tenant['emergency_phone']),
       occupants: asMapList(j['occupants'])
-          .map((p) => [asStr(p['name']), if (asStr(p['relationship']) != null) '(${asStr(p['relationship'])})'].whereType<String>().join(' '))
+          .map(
+            (p) => [
+              asStr(p['name']),
+              if (asStr(p['relationship']) != null)
+                '(${asStr(p['relationship'])})',
+            ].whereType<String>().join(' '),
+          )
           .where((s) => s.isNotEmpty)
           .toList(),
       roomNumber: asStr(room['number']),
@@ -119,10 +131,18 @@ class ContractModel {
       paymentDueDays: asInt(j['payment_due_days']),
       noticeDays: asInt(j['notice_days']),
       maxOverstayDays: asInt(j['max_overstay_days']),
-      extraTerms: (j['extra_terms'] is List ? j['extra_terms'] as List : const []).map((e) => '$e').where((s) => s.trim().isNotEmpty).toList(),
+      extraTerms:
+          (j['extra_terms'] is List ? j['extra_terms'] as List : const [])
+              .map((e) => '$e')
+              .where((s) => s.trim().isNotEmpty)
+              .toList(),
       handoverSavedOn: asStr(handover['saved_on']),
-      keyCount: handover['key_count'] == null ? null : asInt(handover['key_count']),
-      handoverItems: asMapList(handover['items']).map(HandoverItem.fromJson).toList(),
+      keyCount: handover['key_count'] == null
+          ? null
+          : asInt(handover['key_count']),
+      handoverItems: asMapList(handover['items'])
+          .map(HandoverItem.fromJson)
+          .toList(),
     );
   }
 }

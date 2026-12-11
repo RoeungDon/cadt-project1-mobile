@@ -5,11 +5,17 @@ class DepositTransactionModel {
   final double amountUsd;
   final String occurredOn;
   final String? description;
-  const DepositTransactionModel({required this.type, required this.amountUsd, required this.occurredOn, this.description});
+  const DepositTransactionModel({
+    required this.type,
+    required this.amountUsd,
+    required this.occurredOn,
+    this.description,
+  });
 
   bool get isIn => type == 'received';
 
-  factory DepositTransactionModel.fromJson(Map<String, dynamic> j) => DepositTransactionModel(
+  factory DepositTransactionModel.fromJson(Map<String, dynamic> j) =>
+      DepositTransactionModel(
         type: asStr(j['type']) ?? '',
         amountUsd: asDouble(j['amount_usd']),
         occurredOn: asStr(j['occurred_on']) ?? '',
@@ -25,7 +31,14 @@ class DepositModel {
   final List<DepositTransactionModel> transactions;
   final Map<String, dynamic>? settlement;
 
-  const DepositModel({required this.balanceUsd, this.paidAt, required this.depositUsd, required this.prepaidUsd, required this.transactions, this.settlement});
+  const DepositModel({
+    required this.balanceUsd,
+    this.paidAt,
+    required this.depositUsd,
+    required this.prepaidUsd,
+    required this.transactions,
+    this.settlement,
+  });
 
   factory DepositModel.fromJson(Map<String, dynamic> j) {
     final moveIn = asMap(j['move_in']);
@@ -34,7 +47,9 @@ class DepositModel {
       paidAt: asStr(moveIn['paid_at']),
       depositUsd: asDouble(moveIn['deposit_usd']),
       prepaidUsd: asDouble(moveIn['prepaid_usd']),
-      transactions: asMapList(j['transactions']).map(DepositTransactionModel.fromJson).toList(),
+      transactions: asMapList(j['transactions'])
+          .map(DepositTransactionModel.fromJson)
+          .toList(),
       settlement: j['settlement'] is Map ? asMap(j['settlement']) : null,
     );
   }

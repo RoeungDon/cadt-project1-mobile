@@ -1,7 +1,33 @@
 /// Money and dates the way the RTR Room web shows them.
 class Fmt {
-  static const _kmMonths = ['មករា', 'កុម្ភៈ', 'មីនា', 'មេសា', 'ឧសភា', 'មិថុនា', 'កក្កដា', 'សីហា', 'កញ្ញា', 'តុលា', 'វិច្ឆិកា', 'ធ្នូ'];
-  static const _enMonths = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  static const _kmMonths = [
+    'មករា',
+    'កុម្ភៈ',
+    'មីនា',
+    'មេសា',
+    'ឧសភា',
+    'មិថុនា',
+    'កក្កដា',
+    'សីហា',
+    'កញ្ញា',
+    'តុលា',
+    'វិច្ឆិកា',
+    'ធ្នូ',
+  ];
+  static const _enMonths = [
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
+  ];
 
   static String _group(String digits) {
     final out = StringBuffer();
@@ -32,7 +58,8 @@ class Fmt {
     return v.toStringAsFixed(2).replaceFirst(RegExp(r'0$'), '');
   }
 
-  static String monthName(int month, String lang) => (lang == 'km' ? _kmMonths : _enMonths)[month - 1];
+  static String monthName(int month, String lang) =>
+      (lang == 'km' ? _kmMonths : _enMonths)[month - 1];
 
   /// 2026-11 -> វិច្ឆិកា 2026
   static String period(String? value, String lang) {

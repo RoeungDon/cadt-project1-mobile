@@ -7,9 +7,11 @@ class StorageService {
   static const _langKey = 'rtr_lang';
 
   static Future<String?> readToken() => _store.read(key: _tokenKey);
-  static Future<void> saveToken(String token) => _store.write(key: _tokenKey, value: token);
+  static Future<void> saveToken(String token) =>
+      _store.write(key: _tokenKey, value: token);
   static Future<void> deleteToken() => _store.delete(key: _tokenKey);
 
   static Future<String?> readLang() => _store.read(key: _langKey);
-  static Future<void> saveLang(String lang) => _store.write(key: _langKey, value: lang);
+  static Future<void> saveLang(String lang) =>
+      _store.write(key: _langKey, value: lang);
 }

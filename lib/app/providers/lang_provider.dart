@@ -28,9 +28,13 @@ class Translator {
 
   String call(String key, [Map<String, Object?> params = const {}]) {
     var text = kStrings[lang]?[key] ?? kStrings['en']?[key] ?? key;
-    params.forEach((name, value) => text = text.replaceAll('{$name}', '${value ?? ''}'));
+    params.forEach(
+      (name, value) => text = text.replaceAll('{$name}', '${value ?? ''}'),
+    );
     return text;
   }
 }
 
-final trProvider = Provider<Translator>((ref) => Translator(ref.watch(langProvider)));
+final trProvider = Provider<Translator>(
+  (ref) => Translator(ref.watch(langProvider)),
+);

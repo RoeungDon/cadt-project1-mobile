@@ -17,12 +17,26 @@ const _seed = Color(0xFF0D6EFD);
 ThemeData _theme(Brightness brightness) {
   final base = ThemeData(
     useMaterial3: true,
-    colorScheme: ColorScheme.fromSeed(seedColor: _seed, brightness: brightness, primary: brightness == Brightness.light ? _seed : null),
-    cardTheme: const CardThemeData(elevation: 0.5, shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(16)))),
-    inputDecorationTheme: const InputDecorationTheme(border: OutlineInputBorder(), isDense: true),
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: _seed,
+      brightness: brightness,
+      primary: brightness == Brightness.light ? _seed : null,
+    ),
+    cardTheme: const CardThemeData(
+      elevation: 0.5,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.all(Radius.circular(16)),
+      ),
+    ),
+    inputDecorationTheme: const InputDecorationTheme(
+      border: OutlineInputBorder(),
+      isDense: true,
+    ),
   );
   // Kantumruy Pro: Khmer and Latin in one font, like the web
-  return base.copyWith(textTheme: GoogleFonts.getTextTheme('Kantumruy Pro', base.textTheme));
+  return base.copyWith(
+    textTheme: GoogleFonts.getTextTheme('Kantumruy Pro', base.textTheme),
+  );
 }
 
 class RtrApp extends ConsumerWidget {
@@ -43,11 +57,15 @@ class RtrApp extends ConsumerWidget {
         data: (user) => user != null
             ? const ShellScreen()
             : ref.read(authProvider.notifier).sessionEnded
-                ? const LoginScreen()
-                : const WelcomeScreen(),
+            ? const LoginScreen()
+            : const WelcomeScreen(),
         loading: () => const Scaffold(body: MyLoading()),
         error: (e, _) => Scaffold(
-          body: MyError(message: serverText(t, e), retryLabel: t('app.retry'), onRetry: () => ref.invalidate(authProvider)),
+          body: MyError(
+            message: serverText(t, e),
+            retryLabel: t('app.retry'),
+            onRetry: () => ref.invalidate(authProvider),
+          ),
         ),
       ),
     );

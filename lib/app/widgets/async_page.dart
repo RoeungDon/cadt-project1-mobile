@@ -13,7 +13,12 @@ class AsyncPage<T> extends ConsumerWidget {
   final Future<void> Function() onRefresh;
   final List<Widget> Function(T data) builder;
 
-  const AsyncPage({super.key, required this.provider, required this.onRefresh, required this.builder});
+  const AsyncPage({
+    super.key,
+    required this.provider,
+    required this.onRefresh,
+    required this.builder,
+  });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -28,7 +33,11 @@ class AsyncPage<T> extends ConsumerWidget {
           children: builder(data),
         ),
       ),
-      error: (e, _) => MyError(message: serverText(t, e), retryLabel: t('app.retry'), onRetry: onRefresh),
+      error: (e, _) => MyError(
+        message: serverText(t, e),
+        retryLabel: t('app.retry'),
+        onRetry: onRefresh,
+      ),
       loading: () => const MyLoading(),
     );
   }
@@ -45,7 +54,17 @@ class EmptyNote extends StatelessWidget {
     final color = Theme.of(context).colorScheme.onSurfaceVariant;
     return Padding(
       padding: const EdgeInsets.all(40),
-      child: Column(children: [Icon(icon, size: 44, color: color), const SizedBox(height: 8), Text(text, style: TextStyle(color: color), textAlign: TextAlign.center)]),
+      child: Column(
+        children: [
+          Icon(icon, size: 44, color: color),
+          const SizedBox(height: 8),
+          Text(
+            text,
+            style: TextStyle(color: color),
+            textAlign: TextAlign.center,
+          ),
+        ],
+      ),
     );
   }
 }

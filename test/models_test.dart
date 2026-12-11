@@ -23,7 +23,11 @@ void main() {
   });
 
   test('invoice with missing fields does not crash', () {
-    final i = InvoiceModel.fromJson({'id': 7, 'status': 'partial', 'balance_riel': '12000'});
+    final i = InvoiceModel.fromJson({
+      'id': 7,
+      'status': 'partial',
+      'balance_riel': '12000',
+    });
     expect(i.id, 7);
     expect(i.isOpen, isTrue);
     expect(i.balanceRiel, 12000);
@@ -52,12 +56,22 @@ void main() {
     final c = ContractModel.fromJson({
       'number': 'RTR-2026-0001',
       'term_months': 12,
-      'tenant': {'name': 'Test Tenant', 'phone': '010000001', 'id_card': '000000000'},
+      'tenant': {
+        'name': 'Test Tenant',
+        'phone': '010000001',
+        'id_card': '000000000',
+      },
       'room': {'number': 'A1', 'rent_usd': '120'},
       'occupants': [
         {'name': 'Kid', 'relationship': 'child'},
       ],
-      'handover': {'saved_on': null, 'key_count': 2, 'items': [{'name': 'Bed', 'quantity': 1}]},
+      'handover': {
+        'saved_on': null,
+        'key_count': 2,
+        'items': [
+          {'name': 'Bed', 'quantity': 1},
+        ],
+      },
       'extra_terms': ['No pets', ''],
     });
     expect(c.rentUsd, 120);
